@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+    <style>
+        /* --- CSS STYLES --- */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* Prevent scrolling */
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* --- SCREEN 1: INTRO --- */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            z-index: 10;
+            transition: opacity 1s ease-out;
+        }
+
+        /* Starry Background Effect */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 130px 80px, #fff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            animation: twinkle 5s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+
+        .intro-text {
+            max-width: 80%;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .glow-btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            border: none;
+            border-radius: 50px;
+            color: #444;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 154, 158, 0.6);
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+        }
+
+        .glow-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 154, 158, 0.9);
+        }
+
+        /* --- SCREEN 2: SURPRISE --- */
+        #surprise-screen {
+            display: none; /* Hidden initially */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            z-index: 20;
+            opacity: 0;
+            transition: opacity 1.5s ease-in;
+        }
+
+        .photo-frame {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.6);
+            overflow: hidden;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .message-container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            z-index: 2;
+            position: relative;
+        }
+
+        .typing-text {
+            font-size: 1.1rem;
+            color: #444;
+            margin-bottom: 15px;
+            min-height: 100px; /* Prevent layout jump */
+        }
+
+        .quote {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #d63384;
+            margin: 15px 0;
+        }
+
+        .final-line {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.8rem;
+            color: #555;
+            opacity: 0.7;
+        }
+
+        /* --- ANIMATIONS --- */
+        .heart {
+            position: absolute;
+            color: #ff6b6b;
+            font-size: 20px;
+            animation: floatUp 4s linear infinite;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            .intro-text { font-size: 1rem; }
+            .photo-frame { width: 150px; height: 150px; }
+            .quote { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO PLAYER (Hidden) -->
+    <!-- Replace 'music.mp3' with your actual music file link -->
+    <audio id="bg-music" loop>
+        <source src="border-2.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SCREEN 1: INTRO -->
+    <div id="intro-screen">
+        <div class="stars"></div>
+        <div class="intro-text">
+            <h2>Hey my love ❤️</h2>
+            <br>
+            <p>I know you just finished a long night duty.</p>
+            <p>Before you sleep, I have a little surprise for you...</p>
+        </div>
+        <button class="glow-btn" onclick="startSurprise()">Open Your Surprise 💌</button>
+    </div>
+
+    <!-- SCREEN 2: SURPRISE -->
+    <div id="surprise-screen">
+        <div class="heart" style="left: 10%; animation-duration: 5s;">❤️</div>
+        <div class="heart" style="left: 30%; animation-duration: 7s;">💖</div>
+        <div class="heart" style="left: 70%; animation-duration: 6s;">💕</div>
+        <div class="heart" style="left: 90%; animation-duration: 8s;">💗</div>
+
+        <div class="photo-frame">
+            <!-- REPLACE THIS LINK WITH YOUR GIRLFRIEND'S PHOTO -->
+            <img src="CUTU.jpg" alt="My Love">
+        </div>
+
+        <div class="message-container">
+            <div id="typing-area" class="typing-text"></div>
+            <div class="quote">"You are not just my love, you are my peace after every long night."</div>
+            <div class="final-line">Close your eyes, relax, and remember that my heart is always with you.</div>
+        </div>
+
+        <div class="footer">Made with love just for you ❤️</div>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+
+        function startSurprise() {
+            // 1. Play Music
+            const music = document.getElementById('bg-music');
+            music.volume = 0.5; // Set volume to 50%
+            music.play().catch(error => {
+                console.log("Autoplay prevented by browser, user interaction required.");
+            });
+
+            // 2. Fade out Intro
+            const intro = document.getElementById('intro-screen');
+            intro.style.opacity = '0';
+            
+            setTimeout(() => {
+                intro.style.display = 'none';
+                
+                // 3. Show Surprise
+                const surprise = document.getElementById('surprise-screen');
+                surprise.style.display = 'flex';
+                
+                // Small delay to allow display:flex to apply before changing opacity
+                setTimeout(() => {
+                    surprise.style.opacity = '1';
+                    startTyping();
+                    createHearts();
+                }, 100);
+            }, 1000);
+        }
+
+        // Typing Animation
+        const textToType = "Good morning my beautiful girl ❤️\nI know you worked hard all night and I'm really proud of you.\nEven when you're tired, you're still the strongest and most amazing person I know.\nPlease take some rest and remember that someone loves you more than words can explain.";
+        const typingElement = document.getElementById('typing-area');
+        let i = 0;
+
+        function startTyping() {
+            if (i < textToType.length) {
+                // Handle new lines
+                if (textToType.charAt(i) === '\n') {
+                    typingElement.innerHTML += '<br>';
+                } else {
+                    typingElement.innerHTML += textToType.charAt(i);
+                }
+                i++;
+                setTimeout(startTyping, 50); // Speed of typing
+            }
+        }
+
+        // Floating Hearts Generator
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = Math.random() > 0.5 ? '❤️' : '💖';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 2 + 3 + 's'; // Between 3-5s
+                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                
+                document.getElementById('surprise-screen').appendChild(heart);
+
+                // Remove heart after animation to keep DOM clean
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
